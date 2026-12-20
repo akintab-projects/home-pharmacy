@@ -1,122 +1,87 @@
 <!DOCTYPE html>
+<!--
+  صيدلية المنزل — صفحة النسختين
+  © 2026 أنس كنتاب (Anas Kintab) — جميع الحقوق محفوظة.
+  يُسمح باستخدام هذا البرنامج ونشره دون إذن مسبق بشرط عدم تعديله
+  وبقاء هذا الإسناد واسم المؤلف كما هما. لا يُسمح بالتعديل أو
+  إنشاء أعمال مشتقة دون إذن كتابي من المؤلف.
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1412">
-<title>صيدلية المنزل</title>
+<title>صيدلية المنزل — نسختان</title>
 <style>
-:root{--bg:#0e1412;--card:#182019;--card2:#20291f;--text:#f2f5ee;--muted:#a9b8a4;--accent:#6fcf97;--line:#2c3a2e;--danger:#e0655a;--warn:#e8b34b;--ok:#7fb069}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:rgba(14,20,18,.96);border-bottom:1px solid var(--line);padding:14px 16px}
-h1{margin:0;font-size:22px}.sub{color:var(--muted);font-size:13px;margin-top:3px}
-main{max-width:980px;margin:auto;padding:14px 14px 90px}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 14px}
-button.primary{background:var(--accent);color:#0c1a10;border-color:var(--accent);font-weight:700}
-input,select,textarea{width:100%;background:#121a14;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.chip{white-space:nowrap;border-radius:999px;padding:8px 14px}.chip.on{background:var(--accent);color:#0c1a10;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.card.expired{border-color:#7a3a34}.card.near{border-color:#7a622a}
-.thumb{height:150px;background:linear-gradient(145deg,#22301f,#121a14);display:flex;align-items:center;justify-content:center;font-size:56px}
-.thumb img{width:100%;height:100%;object-fit:contain;background:#f4f6f0}
-.body{padding:13px}.name{font-size:17px;font-weight:800;line-height:1.35}
-.meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
-.tag.ok{color:#b7e3a8}.tag.near{color:#ffd98a}.tag.expired{color:#ffb3ab}
-.small{font-size:13px;color:var(--muted);line-height:1.7}.actions{display:flex;gap:7px;margin-top:11px}.actions button{flex:1}
-#gate{max-width:430px;margin:12vh auto;padding:20px;text-align:center}
-.hidden{display:none!important}.notice,.warnbox{border:1px solid #7a622a;background:#221c0e;border-radius:14px;padding:12px;margin:10px 0;line-height:1.7}
-dialog{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;width:min(560px,94vw);max-height:92vh;overflow:auto}
-label{display:block;margin:11px 0 5px;color:var(--muted);font-size:13px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.thumb{height:110px}}
+:root{--bg:#0e1412;--card:#182019;--card2:#20291f;--text:#f2f5ee;--muted:#a9b8a4;--accent:#6fcf97;--line:#2c3a2e;--warn:#e8b34b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+main{max-width:900px;margin:auto;padding:28px 16px 20px}
+h1{font-size:30px;margin:0 0 6px;text-align:center}.lead{color:var(--muted);text-align:center;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column}
+.card h2{margin:0 0 4px;font-size:21px}.tagline{color:var(--accent);font-weight:700;margin:0 0 10px}
+.card ul{margin:0 0 16px;padding-inline-start:20px;color:var(--muted)}
+.card li{margin:4px 0}
+a.btn{display:block;text-align:center;background:var(--accent);color:#0c1a10;font-weight:800;text-decoration:none;border-radius:14px;padding:13px;margin-top:auto}
+a.btn.alt{background:var(--card2);color:var(--text);border:1px solid var(--accent)}
+table{width:100%;border-collapse:collapse;margin:26px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{background:var(--card2)}tr:last-child td{border-bottom:none}
+td:first-child{color:var(--muted);white-space:nowrap}
+.warnbox{border:1px solid #7a622a;background:#221c0e;border-radius:14px;padding:12px 14px;margin:18px 0;font-size:14px}
+.guide{display:block;text-align:center;border:1px dashed var(--line);border-radius:14px;padding:14px;color:var(--text);text-decoration:none;margin:18px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 16px 34px;line-height:1.9}
 </style>
 </head>
 <body>
-<!-- © 2026 Anas Kintab — All rights reserved. No use, copying, modification or distribution without prior written permission. -->
-<section id="gate"><h1>💊 صيدلية المنزل</h1><p class="sub">دخول خاص بالمسموح لهم فقط</p>
-<p id="gateMsg" class="small">جارٍ التحقق…</p>
-<button id="loginBtn" class="primary hidden">الدخول بحساب Google</button>
-<button id="logoutGate" class="hidden">تسجيل الخروج</button></section>
-<div id="app" class="hidden">
-<header><div class="row"><div class="grow"><h1>💊 صيدلية المنزل</h1><div class="sub" id="who"></div></div>
-<button id="exportBtn">تصدير</button><button id="logoutBtn">خروج</button></div></header>
 <main>
-<div class="warnbox">⚠️ هذا السجل لإدارة مخزون الأدوية ومتابعة الصلاحية فقط، وليس نصيحة طبية ولا بديلًا عن الطبيب أو الصيدلي.</div>
-<div id="seedBox" class="notice hidden">الصيدلية فارغة. <button id="seedBtn" class="primary">تهيئة أولى: إضافة أمثلة تجريبية</button></div>
-<div class="row"><input id="search" class="grow" placeholder="ابحث بالاسم أو الاستخدام أو مكان التخزين…">
-<button id="addBtn" class="primary">+ إضافة سريعة</button></div>
-<div class="filters">
-<button class="chip on" data-f="all">الكل</button><button class="chip" data-f="near">قرب ينتهي</button>
-<button class="chip" data-f="expired">منتهي</button><button class="chip" data-f="update">يحتاج تحديث</button>
-<button class="chip" data-f="cat:دواء">دواء</button><button class="chip" data-f="cat:مكمل غذائي">مكمل غذائي</button>
-<button class="chip" data-f="cat:تجميل وعناية">تجميل وعناية</button><button class="chip" data-f="cat:أخرى">أخرى</button></div>
-<p class="sub" id="count"></p><section class="grid" id="grid"></section>
-</main></div>
-<dialog id="addDlg"><form method="dialog" id="addForm"><h2>إضافة سريعة</h2>
-<label>اسم الدواء</label><input id="a_name" required>
-<label>تاريخ الانتهاء (شهر/سنة)</label><input id="a_expiry" type="month" required>
-<div class="row" style="margin-top:16px"><button class="primary grow" value="save">إضافة</button>
-<button value="cancel" formnovalidate>إلغاء</button></div></form></dialog>
-<dialog id="editDlg"><form method="dialog" id="editForm"><h2 id="editTitle">تعديل</h2>
-<label>الاسم</label><input id="f_name" required>
-<label>الاستخدام</label><input id="f_usage">
-<div class="two"><div><label>الانتهاء المطبوع</label><input id="f_expiry" type="month"></div>
-<div><label>النوع</label><select id="f_category"><option>دواء</option><option>مكمل غذائي</option><option>تجميل وعناية</option><option>أخرى</option></select></div></div>
-<label>مكان التخزين</label><input id="f_storage">
-<div class="two"><div><label>تاريخ فتح العبوة</label><input id="f_opened" type="date"></div>
-<div><label>انتهاء الصلاحية بعد الفتح (حسب تعليمات المنتج فقط)</label><input id="f_afterOpen" type="date"></div></div>
-<label>رابط صورة (اختياري)</label><input id="f_imageUrl" dir="ltr">
-<label>أو رفع صورة العبوة</label><input id="f_imageFile" type="file" accept="image/*">
-<label>ملاحظات</label><textarea id="f_notes" rows="3"></textarea>
-<div class="row" style="margin-top:16px"><button class="primary grow" value="save">حفظ</button>
-<button value="cancel" formnovalidate>إلغاء</button></div></form></dialog>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
-const ALLOWED=["you@example.com"];
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore(),col=db.collection("medicines");
-let user=null,items=[],filter="all",editing=null,unsub=null;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const effCategory=p=>p.category||"دواء";
-function printedEnd(p){if(!p.expiry)return null;const[y,m]=p.expiry.split("-").map(Number);return y&&m?new Date(y,m,0,23,59,59):null}
-function effectiveEnd(p){const e=[printedEnd(p)];if(p.afterOpenExpiry)e.push(new Date(p.afterOpenExpiry+"T23:59:59"));const v=e.filter(Boolean);return v.length?new Date(Math.min(...v)):null}
-function daysLeft(p){const e=effectiveEnd(p);if(!e)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((e-t)/86400000)}
-function status(p){const d=daysLeft(p);if(d===null)return{key:"update",label:"يحتاج تحديث"};if(d<0)return{key:"expired",label:"منتهي"};if(d<=90)return{key:"near",label:"قرب ينتهي"};return{key:"ok",label:"صالح"}}
-const needsUpdate=p=>!p.expiry||!p.usage;
-function remainingText(p){const d=daysLeft(p);if(d===null)return"الانتهاء غير مسجل";if(d<0)return"انتهى قبل "+Math.abs(Math.round(d/30.44))+" شهر تقريبًا";const m=Math.floor(d/30.44);return m>=1?"المتبقي ~"+m+" شهر":"المتبقي "+d+" يوم"}
-const expiryText=p=>p.expiry?p.expiry.split("-").reverse().join("/"):"—";
-auth.onAuthStateChanged(u=>{user=u;if(unsub){unsub();unsub=null}
-if(!u){$("gate").classList.remove("hidden");$("app").classList.add("hidden");$("gateMsg").textContent="سجّل الدخول بحساب Google المسموح.";$("loginBtn").classList.remove("hidden");$("logoutGate").classList.add("hidden");return}
-if(!ALLOWED.includes((u.email||"").toLowerCase())){$("gate").classList.remove("hidden");$("app").classList.add("hidden");$("gateMsg").textContent="هذا الحساب غير مسموح له بالدخول: "+u.email;$("loginBtn").classList.add("hidden");$("logoutGate").classList.remove("hidden");return}
-$("gate").classList.add("hidden");$("app").classList.remove("hidden");$("who").textContent=u.email;
-unsub=col.onSnapshot(s=>{items=s.docs.map(d=>({docId:d.id,...d.data()}));render()},e=>$("count").textContent="تعذر تحميل البيانات: "+e.message)});
-$("loginBtn").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("gateMsg").textContent=e.message);
-$("logoutBtn").onclick=$("logoutGate").onclick=()=>auth.signOut();
-document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render()});
-$("search").oninput=render;
-function visible(){const q=$("search").value.trim().toLowerCase();return items
-.filter(p=>filter==="all"||(filter==="update"?needsUpdate(p):filter.startsWith("cat:")?effCategory(p)===filter.slice(4):status(p).key===filter))
-.filter(p=>!q||[p.name,p.usage,p.storageLocation,p.notes].join(" ").toLowerCase().includes(q))
-.sort((a,b)=>{const g=x=>{const d=daysLeft(x);return d===null?1:(d<0?0:2)};if(g(a)!==g(b))return g(a)-g(b);const da=daysLeft(a),db=daysLeft(b);if(da===null&&db===null)return(a.name||"").localeCompare(b.name||"","ar");return da-db})}
-function render(){$("seedBox").classList.toggle("hidden",items.length!==0);const list=visible();
-$("count").textContent=list.length+" من "+items.length+" — قرب ينتهي: "+items.filter(p=>status(p).key==="near").length+" · منتهي: "+items.filter(p=>status(p).key==="expired").length;
-$("grid").innerHTML=list.map(p=>{const st=status(p);const img=p.imageData||p.imageUrl;return `<article class="card ${st.key}"><div class="thumb">${img?`<img src="${esc(img)}" alt="">`:"💊"}</div><div class="body"><div class="name">${esc(p.name)}</div><div class="small">${esc(p.usage||"الاستخدام غير مسجل")}</div><div class="meta"><span class="tag ${st.key}">${st.label}</span><span class="tag">${esc(effCategory(p))}</span><span class="tag">ينتهي ${esc(expiryText(p))}</span>${needsUpdate(p)?'<span class="tag near">يحتاج تحديث</span>':""}</div><div class="small">${esc(remainingText(p))}</div>${p.storageLocation?`<div class="small">المكان: ${esc(p.storageLocation)}</div>`:""}${p.notes?`<div class="small">${esc(p.notes)}</div>`:""}<div class="actions"><button data-edit="${p.docId}">تعديل</button><button data-del="${p.docId}">حذف</button></div></div></article>`}).join("")||'<p class="small">لا نتائج.</p>';
-document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
-document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const p=items.find(x=>x.docId===b.dataset.del);if(confirm("حذف «"+p.name+"» نهائيًا؟"))await col.doc(p.docId).delete()})}
-$("seedBtn").onclick=async()=>{if(items.length)return;const seed=await(await fetch("medicine-seed.json")).json();const batch=db.batch();seed.forEach(p=>batch.set(col.doc("seed-"+p.seedId),{...p,createdAt:firebase.firestore.FieldValue.serverTimestamp()}));await batch.commit()};
-$("addBtn").onclick=()=>{$("a_name").value="";$("a_expiry").value="";$("addDlg").showModal()};
-$("addForm").addEventListener("submit",async e=>{if(e.submitter&&e.submitter.value==="cancel")return;e.preventDefault();await col.add({name:$("a_name").value.trim(),expiry:$("a_expiry").value||null,usage:null,category:"دواء",storageLocation:null,openedDate:null,afterOpenExpiry:null,notes:null,imageUrl:null,updatedBy:user.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("addDlg").close()});
-function openEdit(id){editing=items.find(x=>x.docId===id);if(!editing)return;$("editTitle").textContent="تعديل: "+editing.name;$("f_name").value=editing.name||"";$("f_usage").value=editing.usage||"";$("f_category").value=effCategory(editing);$("f_expiry").value=editing.expiry||"";$("f_storage").value=editing.storageLocation||"";$("f_opened").value=editing.openedDate||"";$("f_afterOpen").value=editing.afterOpenExpiry||"";$("f_imageUrl").value=editing.imageUrl||"";$("f_imageFile").value="";$("f_notes").value=editing.notes||"";$("editDlg").showModal()}
-async function fileData(file){if(!file)return null;const img=await createImageBitmap(file),scale=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*scale;c.height=img.height*scale;c.getContext("2d").drawImage(img,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.82);if(d.length>750000)throw new Error("الصورة كبيرة؛ اختر صورة أصغر.");return d}
-$("editForm").addEventListener("submit",async e=>{if(e.submitter&&e.submitter.value==="cancel")return;e.preventDefault();try{const data=await fileData($("f_imageFile").files[0]);const patch={name:$("f_name").value.trim(),usage:$("f_usage").value.trim()||null,category:$("f_category").value,expiry:$("f_expiry").value||null,storageLocation:$("f_storage").value.trim()||null,openedDate:$("f_opened").value||null,afterOpenExpiry:$("f_afterOpen").value||null,imageUrl:$("f_imageUrl").value.trim()||null,notes:$("f_notes").value||null,updatedBy:user.email,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(data)patch.imageData=data;await col.doc(editing.docId).update(patch);$("editDlg").close()}catch(err){alert(err.message)}});
-$("exportBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:"application/json"}));a.download="home-medicine-backup.json";a.click()};
-</script>
+  <h1>💊 صيدلية المنزل</h1>
+  <p class="lead">سجل عربي لأدوية ومنتجات المنزل وتتبع تواريخ الانتهاء، بتصنيف وبحث وتنبيه قرب الانتهاء وإضافة بالصورة.<br>اختر النسخة المناسبة لك — المزايا واحدة، والفرق في مكان حفظ بياناتك.</p>
+
+  <section class="cards">
+    <article class="card">
+      <h2>📱 النسخة المحلية</h2>
+      <p class="tagline">تعمل فورًا — دون حساب ودون إنترنت</p>
+      <ul>
+        <li>بياناتك وصورك محفوظة على جهازك فقط، ولا تغادره أبدًا.</li>
+        <li>لا تسجيل دخول ولا إعداد ولا حسابات.</li>
+        <li>تصدير واستيراد نسخة احتياطية لنقل بياناتك أو حفظها.</li>
+        <li>البيانات مرتبطة بهذا الجهاز والمتصفح؛ امسح بيانات المتصفح تفقدها إن لم تصدّر نسخة.</li>
+      </ul>
+      <a class="btn" href="local.html">فتح النسخة المحلية</a>
+    </article>
+    <article class="card">
+      <h2>☁️ النسخة السحابية</h2>
+      <p class="tagline">مزامنة ومشاركة عائلية عبر Firebase</p>
+      <ul>
+        <li>بياناتك وصورك في مشروع Firebase الخاص بك، وتتزامن بين أجهزتك.</li>
+        <li>مشاركة آمنة مع من تضيف بريده إلى قائمة السماح، بدخول Google.</li>
+        <li>تحتاج إعدادًا مرة واحدة: مشروع Firebase مجاني (Spark) ووضع إعداداته في الملف.</li>
+        <li>الخطة المجانية كافية للاستخدام العائلي، دون بطاقة دفع.</li>
+      </ul>
+      <a class="btn alt" href="cloud.html">فتح النسخة السحابية</a>
+    </article>
+  </section>
+
+  <table>
+    <tr><th>وجه المقارنة</th><th>المحلية 📱</th><th>السحابية ☁️</th></tr>
+    <tr><td>بدء الاستخدام</td><td>فوري، افتح وابدأ</td><td>إعداد Firebase مرة واحدة</td></tr>
+    <tr><td>مكان البيانات والصور</td><td>متصفح جهازك فقط</td><td>مشروع Firebase الخاص بك</td></tr>
+    <tr><td>حساب أو تسجيل دخول</td><td>لا يحتاج</td><td>دخول Google بقائمة سماح</td></tr>
+    <tr><td>العمل دون إنترنت</td><td>نعم، بالكامل</td><td>يحتاج إنترنت للمزامنة</td></tr>
+    <tr><td>المزامنة بين الأجهزة</td><td>لا — نقل يدوي بالتصدير والاستيراد</td><td>نعم، فورية</td></tr>
+    <tr><td>المشاركة العائلية</td><td>لا</td><td>نعم، لمن في قائمة السماح</td></tr>
+    <tr><td>النسخ الاحتياطي</td><td>يدوي بزر التصدير</td><td>في سحابتك، مع زر تصدير أيضًا</td></tr>
+    <tr><td>التكلفة</td><td>مجانية</td><td>مجانية بخطة Spark للاستخدام العائلي</td></tr>
+  </table>
+
+  <a class="guide" href="دليل-الاستخدام.pdf">📄 دليل الاستخدام (PDF) — الفرق بين النسختين وخطوات كل منهما</a>
+
+  <div class="warnbox">⚠️ هذا السجل لإدارة مخزون الأدوية ومتابعة الصلاحية فقط، وليس نصيحة طبية ولا بديلًا عن الطبيب أو الصيدلي.</div>
+</main>
+<footer>© 2026 أنس كنتاب — صيدلية المنزل.<br>
+يُسمح باستخدام البرنامج ونشره دون إذن مسبق بشرط عدم تعديله وبقاء اسم المؤلف والإسناد كما هما؛
+التعديل وإنشاء الأعمال المشتقة بإذن كتابي من المؤلف فقط.</footer>
 </body>
 </html>
